@@ -21,10 +21,10 @@ test('overlapping group and category exclusions affect each pending dish once an
  assert.ok(pendingDiscards(products,{}, {query:'champiñones'}).length>0);
 });
 
-test('image selection excludes discarded or stale choices and paginates all favorites without dropping dishes',()=>{
+test('image selection includes all favorites, ignores former winners and paginates without dropping dishes',()=>{
  const state={decisions:{'63':'yes','329':'yes','58':'no'},winners:{sal:'58',dulce:'329'}};
- assert.deepEqual(selectionItems(products,state).map(product=>product.id),['329']);
- assert.deepEqual(new Set(selectionItems(products,state,'favorites').map(product=>product.id)),new Set(['63','329']));
+ assert.deepEqual(new Set(selectionItems(products,state).map(product=>product.id)),new Set(['63','329']));
+ assert.deepEqual(selectionItems(products,{decisions:{}}),[]);
  const pages=selectionPages(products);assert.ok(pages.every(page=>page.length<=6));assert.deepEqual(pages.flat(),products);assert.deepEqual(selectionPages([]),[]);
 });
 

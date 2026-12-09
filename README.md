@@ -23,7 +23,7 @@
 - **La carta:** 269 productos en 23 categorías (almuerzo, bebidas, postres y helados, brunch), con búsqueda por nombre o ingrediente y filtros.
 - **Favoritos y comparación:** revisa lo guardado, compara hasta tres opciones y comparte la lista por enlace.
 - **Descartar grupos:** antes de empezar o durante la selección, descarta pendientes por ingrediente, preferencia o categoría completa. Revisa las coincidencias y deshaz todo el grupo con un toque; los favoritos se conservan.
-- **Guardar la selección:** descarga tus elegidos o todos tus favoritos como imágenes PNG con fotos y nombres, en páginas de hasta seis platos. Guarda también una copia JSON para recuperar favoritos y elecciones.
+- **Guardar la selección:** marca uno o varios favoritos para descargar imágenes PNG con fotos y nombres, en páginas de hasta seis platos. Puedes seleccionar todos tus favoritos con un toque. Las copias JSON para recuperar decisiones siguen disponibles en las opciones.
 - **Sin registro:** como invitado todo se guarda en el navegador; puedes descargar y recuperar tus decisiones.
 - **Cuenta por correo (opcional):** código de un solo uso para sincronizar entre dispositivos.
 - **Perfil y comunidad:** nombre, usuario, ciudad y avatar; publicar tu perfil y tus favoritos es opcional. Popularidad por ciudad.

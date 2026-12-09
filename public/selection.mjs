@@ -20,8 +20,8 @@ export function pendingDiscards(products,decisions,{groups=[],categories=[],quer
  const text=normalize(query.trim());
  return products.filter(product=>!decisions[product.id]&&(groups.some(id=>matchesGroup(product,id))||categories.includes(product.category)||(text&&normalize(product.name+' '+product.category+' '+product.description).includes(text))));
 }
-export function selectionItems(products,state,mode='chosen'){
- return products.filter(product=>state.decisions[product.id]==='yes'&&(mode==='favorites'||state.winners[product.kind]===product.id));
+export function selectionItems(products,state){
+ return products.filter(product=>state.decisions[product.id]==='yes');
 }
 export function selectionPages(items,size=6){
  const pages=[];for(let i=0;i<items.length;i+=size)pages.push(items.slice(i,i+size));return pages;
