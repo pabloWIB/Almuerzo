@@ -25,5 +25,6 @@ test('invalid product identifiers, winner categories and revisions are rejected'
 test('profiles accept only supported avatar, city and username values',()=>{
  const profile={display_name:'Una persona',username:'una_persona',avatar:'azul',city_id:'bogota',is_public:false};
  assert.deepEqual(validateProfile(profile),profile);
+ for(const city_id of [null,'',undefined])assert.deepEqual(validateProfile({...profile,city_id}),{...profile,city_id:null});
  for(const patch of [{avatar:'javascript:alert(1)'},{city_id:'unknown'},{username:'bad/name'},{is_public:'true'},{display_name:'a'}])assert.throws(()=>validateProfile({...profile,...patch}));
 });
