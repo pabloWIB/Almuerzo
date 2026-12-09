@@ -53,7 +53,7 @@ function renderDeck(){
  const next=queue[1];if(next){const preload=new Image();preload.src=next.image;}
 }
 function renderList(){
- const labels={favorites:['','Favoritos','Selecciona hasta tres platos para compararlos.'],review:['','Decididos','Revisa o cambia tus decisiones.'],catalog:['','Carta','269 productos del catálogo oficial de domicilios.']};
+ const labels={favorites:['','Favoritos','Selecciona hasta tres platos para compararlos.'],review:['','Decididos','Quita una decisión para volver a elegir ese plato.'],catalog:['','Carta','269 productos del catálogo oficial de domicilios.']};
  const [eyebrow,title,subtitle]=labels[view];$('#list-eyebrow').textContent=eyebrow;$('#list-title').textContent=title;$('#list-subtitle').textContent=subtitle;
  $('#review-tabs').hidden=view!=='review';$('#catalog-tabs').hidden=view!=='catalog';$('#catalog-category-field').hidden=view!=='catalog';$('#review-export').hidden=view!=='review';$('#copy').hidden=view!=='favorites';for(const id of ['export-image','save-selection']){$('#'+id).hidden=view!=='favorites';$('#'+id).disabled=!favorites().length;}
  const categories=[...new Set(data.filter(x=>listKind==='all'||x.kind===listKind).map(x=>x.category))];
@@ -69,7 +69,7 @@ function renderList(){
 }
 function card(x){
  const s=decisions[x.id],win=winners[x.kind]===x.id;
- let actions=view==='favorites'?`<button class="secondary" data-action="restore" data-id="${x.id}">Quitar</button><button class="${win?'chosen':''}" data-action="winner" data-id="${x.id}">${win?'✓ Elegido':'Mi elección'}</button>`:view==='review'?`<button class="secondary" data-action="restore" data-id="${x.id}">Volver a ver</button><button class="${s==='yes'?'negative':''}" data-action="${s==='yes'?'no':'yes'}" data-id="${x.id}">${s==='yes'?'Descartar':'Guardar'}</button>`:`<button class="negative" data-action="no" data-id="${x.id}">Descartar</button><button data-action="${s==='yes'?'restore':'yes'}" data-id="${x.id}">${s==='yes'?'♥ Guardado':'Guardar'}</button>`;
+ let actions=view==='favorites'?`<button class="secondary" data-action="restore" data-id="${x.id}">Quitar</button><button class="${win?'chosen':''}" data-action="winner" data-id="${x.id}">${win?'✓ Elegido':'Mi elección'}</button>`:view==='review'?`<button class="secondary" data-action="restore" data-id="${x.id}" aria-label="Quitar decisión de ${esc(x.name)}">Quitar decisión</button><button class="${s==='yes'?'negative':''}" data-action="${s==='yes'?'no':'yes'}" data-id="${x.id}">${s==='yes'?'Descartar':'Guardar'}</button>`:`<button class="negative" data-action="no" data-id="${x.id}">Descartar</button><button data-action="${s==='yes'?'restore':'yes'}" data-id="${x.id}">${s==='yes'?'♥ Guardado':'Guardar'}</button>`;
  return `<article class="food-card"><div class="food-photo"><button data-detail="${x.id}" aria-label="Ver detalles de ${esc(x.name)}">${photo(x)}</button>${s?`<span class="food-status ${win?'winner':s==='no'?'no':''}">${win?'Elegido':s==='yes'?'Guardado':'× Descartado'}</span>`:''}</div><div class="food-body"><p class="food-category">${esc(x.category)}</p><h3><button data-detail="${x.id}">${esc(x.name)}</button></h3><p>${esc(x.description||'Ver detalles en la ficha oficial.')}</p></div><div class="food-actions">${actions}</div>${view==='favorites'?`<label class="compare-check"><input type="checkbox" data-compare="${x.id}" ${selected.has(x.id)?'checked':''}> Comparar</label>`:''}</article>`;
 }
 function decide(id,action){
