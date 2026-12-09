@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /api/
+Allow: /api/photo/
+Disallow: /contacto/gestion
+Disallow: /contact-admin
+Disallow: /lista
+Sitemap: https://almuerzo.wiblabs.com.co/sitemap.xml

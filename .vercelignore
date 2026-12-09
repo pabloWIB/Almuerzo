@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+test-results
+tests
+docs
+database
+README.md
+.local
+scripts
