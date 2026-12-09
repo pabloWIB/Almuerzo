@@ -15,24 +15,20 @@
       "destination": "/api/router?route=:path*"
     },
     {
-      "source": "/app",
-      "destination": "/app.html"
-    },
-    {
       "source": "/u/:username",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/lista",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/comunidad",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/contacto/gestion",
-      "destination": "/contact-admin.html"
+      "destination": "/contact-admin"
     }
   ],
   "headers": [
