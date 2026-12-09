@@ -22,6 +22,8 @@
 - **Elegir plato:** tarjetas que se deslizan a la derecha para guardar y a la izquierda para descartar, con botones, teclado y deshacer.
 - **La carta:** 269 productos en 23 categorías (almuerzo, bebidas, postres y helados, brunch), con búsqueda por nombre o ingrediente y filtros.
 - **Favoritos y comparación:** revisa lo guardado, compara hasta tres opciones y comparte la lista por enlace.
+- **Descartar grupos:** antes de empezar o durante la selección, descarta pendientes por ingrediente, preferencia o categoría completa. Revisa las coincidencias y deshaz todo el grupo con un toque; los favoritos se conservan.
+- **Guardar la selección:** descarga tus elegidos o todos tus favoritos como imágenes PNG con fotos y nombres, en páginas de hasta seis platos. Guarda también una copia JSON para recuperar favoritos y elecciones.
 - **Sin registro:** como invitado todo se guarda en el navegador; puedes descargar y recuperar tus decisiones.
 - **Cuenta por correo (opcional):** código de un solo uso para sincronizar entre dispositivos.
 - **Perfil y comunidad:** nombre, usuario, ciudad y avatar; publicar tu perfil y tus favoritos es opcional. Popularidad por ciudad.
@@ -62,6 +64,8 @@ No hay dependencias. Sin Supabase funciona el modo invitado. La configuración c
 ## Datos y fotografías
 
 El catálogo se obtuvo del [sitio oficial de domicilios](https://domicilios.crepesywaffles.com/) el 8 de diciembre de 2026; disponibilidad y precios varían por ciudad y sede. Almuerzo es una aplicación independiente: las marcas y fotografías pertenecen a Crepes & Waffles, se sirven desde sus URL oficiales y no se incluyen en este repositorio. Publicar este código no concede derechos sobre ellas.
+
+Las descripciones abreviadas se cotejaron con sus fichas oficiales el 9 de diciembre de 2026. Los detalles muestran el texto completo; las tarjetas mantienen un resumen visual para facilitar la selección.
 
 Avatares [Notionists](https://www.dicebear.com/styles/notionists/) de Zoish (CC0 1.0), generados con [DiceBear](https://www.dicebear.com/). Tipografías Poiret One, Jost y Barlow Condensed bajo SIL Open Font License ([créditos](public/fonts/README.md)).
 

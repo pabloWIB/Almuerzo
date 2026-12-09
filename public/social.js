@@ -112,7 +112,7 @@ const saveStatus=document.createElement('p');saveStatus.id='account-status';save
 renderAccount();
 const startup=await Promise.allSettled([request('config').then(value=>{config=value;}),loadAccount()]);
 const sessionReady=startup[1].status==='fulfilled';
-$('#open-account').disabled=false;
+$('#open-account').disabled=false;$('#prepare-selection').disabled=false;
 if(!sessionReady){status('No pudimos comprobar tu sesión. Recarga para volver a intentarlo.','error');app.toast('No pudimos comprobar tu sesión. Recarga para volver a intentarlo.');}
 const params=new URLSearchParams(location.search);if(params.get('invitado')==='1'&&sessionReady){if(!current.user)guestSession();cleanEntryUrl();renderAccount();}const kind=params.get('tipo');if(['sal','bebida','dulce','brunch'].includes(kind))app.selectKind(kind);
 if(current.user&&params.get('volver')==='/contacto/gestion')location.replace('/contacto/gestion');
