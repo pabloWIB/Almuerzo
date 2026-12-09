@@ -94,3 +94,5 @@ html:has(dialog[open]),html:has(dialog[open]) body,html.scroll-locked,html.scrol
 
 .discard-footer{position:sticky;bottom:0;margin:20px -28px -28px;padding:14px 28px 6px;background:var(--paper);border-top:1px solid var(--line);z-index:1}.discard-footer .planning-cancel{margin-top:4px}.image-export>.planning-actions{position:sticky;bottom:0;padding:14px 0;background:var(--paper);border-top:1px solid var(--line)}
 @media(max-width:760px){.discard-footer{bottom:0;margin:16px -20px -24px;padding:12px 20px 6px}.image-export>.planning-actions{bottom:0}}
+#copy{position:relative;justify-content:center;align-items:center;text-align:center;padding-inline:38px}#copy>[data-icon]{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+@media(max-width:760px){#copy{padding-inline:12px}}
