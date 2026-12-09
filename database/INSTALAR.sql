@@ -38,7 +38,7 @@ create table mi_almuerzo.profiles (
  id uuid primary key references auth.users(id) on delete cascade,
  username text unique check(username ~ '^[a-z0-9][a-z0-9_]{2,23}$'),
  display_name text not null default '' check(char_length(display_name)<=60),
- avatar text not null default 'coral' check(avatar in ('coral','azul','verde','uva','naranja','gris','menta','rosa')),
+ avatar text not null default 'coral' check(avatar in ('coral','azul','verde','uva','naranja','gris','menta','rosa') or avatar ~ '^n(-[0-9]{1,2}){12}$'),
  city_id text references mi_almuerzo.cities(id),
  is_public boolean not null default false,
  created_at timestamptz not null default now(),
