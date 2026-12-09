@@ -2,7 +2,7 @@
 
 **Elige qué pedir en Crepes & Waffles Colombia.** Desliza la carta plato a plato, guarda tus favoritos, compáralos y comparte tu selección.
 
-**[almuerzo.wiblabs.com.co](https://almuerzo.wiblabs.com.co)** · [Instalación](docs/INSTALACION.md) · [Contacto y bandeja](docs/CONTACTO.md) · [Reportar un problema](https://github.com/pabloWIB/almuerzo/issues)
+**[almuerzo.wiblabs.com.co](https://almuerzo.wiblabs.com.co)** | [Instalación](docs/INSTALACION.md) | [Contacto y bandeja](docs/CONTACTO.md) | [Reportar un problema](https://github.com/pabloWIB/almuerzo/issues)
 
 <p>
   <img src="docs/img/portada-escritorio.webp" alt="Portada de Almuerzo en escritorio" width="68%">
