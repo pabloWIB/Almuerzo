@@ -67,4 +67,8 @@ Avatares [Notionists](https://www.dicebear.com/styles/notionists/) de Zoish (CC0
 
 ## Autor
 
-Desarrollado por **[WIB Labs](https://wiblabs.com.co/)** · [GitHub](https://github.com/pabloWIB) · [LinkedIn](https://www.linkedin.com/company/wiblabs) · [Instagram](https://www.instagram.com/wib.labs/)
+Desarrollado por **[WIB Labs](https://wiblabs.com.co/)**: [GitHub](https://github.com/pabloWIB) | [LinkedIn](https://www.linkedin.com/company/wiblabs) | [Instagram](https://www.instagram.com/wib.labs/)
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE). La licencia cubre solo el código de este repositorio: no las marcas, fotografías ni datos de la carta de Crepes & Waffles.
