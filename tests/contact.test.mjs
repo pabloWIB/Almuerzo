@@ -34,6 +34,21 @@ test('allowlisted administrators can read bounded pages and invalid IDs never re
  const result=await call('contact/admin?status=open&offset=-10',{headers:{cookie:'ma_access=verified-session'}});assert.equal(result.statusCode,200);assert.equal(result.value.requests.length,1);assert.ok(seen.at(-1).includes('limit=25&offset=0&status=eq.open'));assert.equal(result.headers['cache-control'],'no-store');
  const prior=seen.length;assert.equal((await call('contact/admin/xyz',{headers:{cookie:'ma_access=verified-session'}})).statusCode,404);assert.equal(seen.length,prior+1);
 });
+
+test('the confirmed project administrator can read the inbox without replacing configured operators',async()=>{
+ for(const email of ['pablonietoperez369@gmail.com','PabloNietoPerez369@gmail.com','admin@example.test']){
+  const seen=[];upstream(url=>{seen.push(url);if(url.endsWith('/auth/v1/user'))return Response.json({id,email});return Response.json([ticket]);});
+  const result=await call('contact/admin',{headers:{cookie:'ma_access=verified-session'}});assert.equal(result.statusCode,200);assert.equal(result.value.requests[0].reference,ticket.reference);assert.equal(seen.length,2);
+ }
+});
+
+test('test aliases and other accounts never inherit the project administrator permission',async()=>{
+ for(const email of ['pablonietoperez369+test@gmail.com','other@example.test','']){
+  let reads=0;upstream(url=>{reads++;assert.ok(url.endsWith('/auth/v1/user'));return Response.json({id,email,user_metadata:{role:'admin',email:'pablonietoperez369@gmail.com'}});});
+  assert.equal((await call('contact/admin',{headers:{cookie:'ma_access=verified-session'}})).statusCode,403);assert.equal(reads,1);
+ }
+ const result=await call('site');assert.ok(!JSON.stringify(result.value).includes('pablonietoperez369@gmail.com'));
+});
 test('email content escapes contact text and uses a full-width CTA',()=>{const html=emailDocument('Hello <script>',['<img src=x onerror=bad()>'],'Open','https://app.example.test');assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<script>'));assert.ok(html.includes('width:100%'));assert.ok(html.includes('>Open</a>'));const unsafe=emailDocument('Title',[],'Open','javascript:alert(1)');assert.ok(!unsafe.includes('javascript:'));assert.ok(!unsafe.includes('>Open</a>'));assert.ok(emailDocument('T',[],'Open','https://a.test',{code:'<b>1'}).includes('&lt;b&gt;1'));});
 test('admin replies use stored recipient and fixed sender; confirmed retries never send twice',async()=>{
  Object.assign(process.env,{RESEND_API_KEY:'fixture-mail-key',CONTACT_FROM_EMAIL:'Almuerzo <contacto@example.test>',CONTACT_TO_EMAIL:'team@example.test'});let event=null,sends=0;

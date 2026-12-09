@@ -86,3 +86,4 @@ html:has(dialog[open]),html:has(dialog[open]) body,html.scroll-locked,html.scrol
  .swipe-controls>div{gap:3px}
  .swipe-hint{display:none}
 }
+.field-input,.select-wrap select{min-width:0;max-width:100%;height:48px;min-height:48px;line-height:1.5;padding:11px 12px}.select-wrap{min-width:0;max-width:100%}.select-wrap select{padding-right:44px}.select-wrap>span,.catalog-category-field .select-wrap>span{top:50%;transform:translateY(-50%)}.primary,.small-button{min-height:48px;max-width:100%}

@@ -4,20 +4,24 @@
 
 - `/`: landing pública; `/app`: menú, favoritos y perfiles.
 - `/contacto`: canales oficiales y formulario.
-- `/contacto/gestion`: bandeja privada. Exige una cuenta por correo incluida en `CONTACT_ADMIN_EMAILS`.
+- `/contacto/gestion`: bandeja privada. Exige una cuenta por correo autorizada en `lib/contact-access.mjs` o en `CONTACT_ADMIN_EMAILS`.
 - `/privacidad`, `/cookies`, `/terminos`, `/aviso-legal`: responsable del tratamiento y condiciones del servicio.
 
 ## Puesta en marcha
 
 1. Instala la base de datos y expón `mi_almuerzo` ([Instalación](INSTALACION.md)).
 2. Configura en el servidor `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `CONTACT_ADMIN_EMAILS`, `CONTACT_RATE_SECRET` y `CRON_SECRET`. Rotar `CONTACT_RATE_SECRET` reinicia las huellas del límite de frecuencia.
-3. Entra por correo con la cuenta de administración; su dirección exacta debe estar en `CONTACT_ADMIN_EMAILS`. No se asignan administradores desde el perfil ni desde metadatos editables.
+3. Entra por correo con la cuenta de administración; su dirección exacta debe estar en la configuración del servidor (`lib/contact-access.mjs` o `CONTACT_ADMIN_EMAILS`). No se asignan administradores desde el perfil ni desde metadatos editables.
 4. El cron `/api/cron/contact` (diario, 07:20 UTC) usa `CRON_SECRET`. Elimina huellas de más de 25 horas y casos resueltos o spam sin cambios durante 12 meses.
 5. Activa `CONTACT_ENABLED=true`. Antes de eso, la página ofrece correo y WhatsApp sin simular recepción.
 
 La API considera disponible el formulario cuando está activado y existen la base de datos, la clave de servidor y el secreto de frecuencia. Si el correo falla después de guardar, la solicitud queda registrada y el aviso pendiente.
 
 ## Gestión
+
+La bandeja muestra el correo de la sesión activa. Si aún no has entrado, el botón «Iniciar sesión» devuelve a la bandeja después del código. Si la cuenta no está autorizada, «Cambiar de cuenta» cierra esa sesión y permite entrar con el correo de administración sin volver a la misma pantalla de acceso denegado.
+
+La autorización exige una coincidencia exacta con la lista del proyecto en `lib/contact-access.mjs` o con `CONTACT_ADMIN_EMAILS`: una dirección con `+test` es una cuenta distinta y no hereda permisos de la dirección principal. El correo principal confirmado por el propietario está autorizado en la lista del proyecto. Para habilitar operadores adicionales, añádelos a `CONTACT_ADMIN_EMAILS` conservando las demás entradas y vuelve a desplegar. La interfaz nunca concede permisos; la API los comprueba en cada lectura y acción de la bandeja.
 
 La bandeja filtra abiertas, en gestión, resueltas y spam, carga páginas de 25 y muestra autorización y respuestas. El texto nunca se inserta como HTML activo. Los datos de contacto no aparecen en perfiles ni en la comunidad. Conocer la URL o referencia no permite leer un mensaje.
 
