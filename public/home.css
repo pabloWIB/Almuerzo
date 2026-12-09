@@ -56,3 +56,4 @@ html:has(dialog[open]),html:has(dialog[open]) body,html.scroll-locked,html.scrol
 .bf-gallery-arrow{width:54px;height:54px}}
 @media(max-width:360px){.bf-header-cta svg{display:none}.bf-hero-actions{grid-template-columns:1fr}}
 @media(hover:none){.bf-header-cta:hover svg,.bf-button:hover svg,.bf-outline-link:hover svg{transform:none}}
+.bf-404-code{font:400 18px/1.4 AlmuerzoText,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bf-red);margin:0 0 14px}.bf-404-text{font-size:20px;line-height:28px;max-width:460px;margin:18px 0 0}
